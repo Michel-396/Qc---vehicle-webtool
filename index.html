@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quebec Incremental Vehicle Maintenance Cost</title>
+<script crossorigin src="https://unpkg.com/react@18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+<style>
+:root{--bg-a:#f6f8fb;--bg-b:#eef2ff;--accent-1:#5563f8;--accent-2:#6d4bca;--muted:#6b7280;--card:#fff;--radius:14px;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--bg-a),var(--bg-b));font-size:16px;color:#0f1724;padding:24px;display:flex;justify-content:center;align-items:flex-start}
+#root{width:100%;max-width:1200px}
+.header{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;padding:24px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(39,39,42,0.08);margin-bottom:16px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#93c5fd,#7c3aed);display:inline-grid;place-items:center;font-weight:800;color:#04263b;font-size:20px}
+.title{font-size:20px;font-weight:800}
+.subtitle{opacity:0.95;font-size:13px}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;background:#fff;color:var(--accent-2);font-size:14px;box-shadow:0 4px 12px rgba(13,27,62,0.06);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.25)}
+.btn.small{padding:8px 12px;font-size:13px}
+.card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 6px 20px rgba(15,23,42,0.06);margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+h2{margin:0 0 16px 0;font-size:18px;font-weight:700}
+h3{margin:0 0 12px 0;font-size:16px;font-weight:700}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+select,input[type=number]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #e6eef8;background:#fff;font-size:14px;font-family:inherit}
+input[type=range]{width:100%;height:6px;border-radius:10px;background:#e6eef8;cursor:pointer;-webkit-appearance:none;appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));cursor:pointer;box-shadow:0 2px 6px rgba(85,99,248,0.3)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));cursor:pointer;box-shadow:0 2px 6px rgba(85,99,248,0.3)}
+.range-display{display:flex;justify-content:space-between;margin-top:6px;font-size:13px}
+.range-value{font-weight:700;color:var(--accent-1);font-size:15px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.stat-card{padding:16px;border-radius:12px;color:#fff;display:flex;flex-direction:column;justify-content:center;min-height:80px}
+.stat-label{font-size:11px;opacity:0.9;text-transform:uppercase;margin-bottom:4px}
+.stat-value{font-weight:800;font-size:26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:10px 18px;border-radius:10px;background:#f1f5f9;color:var(--muted);cursor:pointer;font-weight:700;font-size:13px;transition:all .2s}
+.tab:hover{background:#e2e8f0}
+.tab.active{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff}
+.content-section{display:none}
+.content-section.active{display:block}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #e6eef8;font-size:14px}
+th{font-weight:700;color:var(--muted);font-size:12px;text-transform:uppercase}
+ul{padding-left:20px;line-height:1.8}
+li{margin-bottom:8px}
+.pie-chart{display:flex;justify-content:center;align-items:center;margin:20px 0}
+.pie-legend{display:flex;gap:16px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:14px}
+.legend-color{width:16px;height:16px;border-radius:3px}
+.info-box{margin-top:16px;padding:16px;background:#f8f9fa;border-radius:10px;border:1px solid #e6eef8}
+@media print{body{background:#fff;padding:6px;font-size:10px}#root{max-width:100%}.header{padding:10px;margin-bottom:6px;font-size:11px}.logo{width:32px;height:32px;font-size:12px}.title{font-size:13px}.subtitle{font-size:9px}.btn,.tabs,.controls{display:none}.card{box-shadow:none;border:1px solid #ddd;padding:10px;margin-bottom:6px;page-break-inside:avoid}.grid-2{grid-template-columns:1fr 1fr;gap:6px}.grid-3{grid-template-columns:1fr 1fr 1fr;gap:6px}.form-group{margin-bottom:6px}h2,h3{font-size:12px;margin-bottom:6px}.pie-chart svg{width:180px!important;height:180px!important}.stat-row{grid-template-columns:repeat(3,1fr);gap:6px}.stat-card{padding:8px;min-height:50px}.stat-label{font-size:8px}.stat-value{font-size:14px}table{font-size:9px}th,td{padding:3px 4px}.content-section{display:block!important}footer{font-size:8px;margin-top:6px}ul{line-height:1.4}li{margin-bottom:3px}input[type=number]{padding:4px!important;font-size:10px!important}.info-box{padding:8px}}
+@media (max-width:768px){body{padding:16px}.header-inner{flex-direction:column;align-items:flex-start}.stat-row{grid-template-columns:1fr}.grid-2,.grid-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.addEventListener("load",function(){
+setTimeout(function(){
+if(typeof React==="undefined"||typeof ReactDOM==="undefined"){
+document.getElementById("root").innerHTML="<div style='padding:24px;background:#fee2e2;color:#7f1d1d;border-radius:12px;margin:40px auto;max-width:600px'><h2>Library Error</h2><p>Please refresh.</p></div>";
+return;
+}
+
+var h=React.createElement;
+var useState=React.useState;
+var useMemo=React.useMemo;
+var useEffect=React.useEffect;
+
+function PieChart(props){
+var data=props.data;
+var width=props.width;
+var height=props.height;
+var total=data.reduce(function(sum,item){return sum+item.value},0);
+var centerX=width/2;
+var centerY=height/2;
+var radius=Math.min(width,height)/2-20;
+var currentAngle=-90;
+var paths=data.map(function(item,index){
+var percentage=item.value/total;
+var angle=percentage*360;
+var startAngle=currentAngle;
+var endAngle=currentAngle+angle;
+currentAngle=endAngle;
+var startRad=startAngle*Math.PI/180;
+var endRad=endAngle*Math.PI/180;
+var x1=centerX+radius*Math.cos(startRad);
+var y1=centerY+radius*Math.sin(startRad);
+var x2=centerX+radius*Math.cos(endRad);
+var y2=centerY+radius*Math.sin(endRad);
+var largeArc=angle>180?1:0;
+var pathD="M "+centerX+" "+centerY+" L "+x1+" "+y1+" A "+radius+" "+radius+" 0 "+largeArc+" 1 "+x2+" "+y2+" Z";
+var labelAngle=(startAngle+endAngle)/2;
+var labelRad=labelAngle*Math.PI/180;
+var labelX=centerX+(radius*0.7)*Math.cos(labelRad);
+var labelY=centerY+(radius*0.7)*Math.sin(labelRad);
+return h("g",{key:index},
+h("path",{d:pathD,fill:item.fill,stroke:"#fff",strokeWidth:2}),
+h("text",{x:labelX,y:labelY,fill:"#fff",fontSize:14,fontWeight:700,textAnchor:"middle",dominantBaseline:"middle"},item.value+"%")
+);
+});
+return h("svg",{width:width,height:height,viewBox:"0 0 "+width+" "+height},paths);
+}
+
+function App(){
+var activeTab=useState(0);
+var setActiveTab=activeTab[1];
+activeTab=activeTab[0];
+
+var lang=useState("en");
+var setLang=lang[1];
+lang=lang[0];
+
+var isMobile=useState(window.innerWidth<768);
+var setIsMobile=isMobile[1];
+isMobile=isMobile[0];
+
+var vType=useState("sedan");
+var setVType=vType[1];
+vType=vType[0];
+
+var pwr=useState("ice");
+var setPwr=pwr[1];
+pwr=pwr[0];
+
+var kmRange=useState("15000-20000");
+var setKmRange=kmRange[1];
+kmRange=kmRange[0];
+
+var region=useState("montreal");
+var setRegion=region[1];
+region=region[0];
+
+var metro=useState(true);
+var setMetro=metro[1];
+metro=metro[0];
+
+var rGood=useState(40);
+var setRGood=rGood[1];
+rGood=rGood[0];
+
+var rPoor=useState(42);
+var setRPoor=rPoor[1];
+rPoor=rPoor[0];
+
+var rBad=useState(18);
+var setRBad=rBad[1];
+rBad=rBad[0];
+
+var fuelRate=useState(7.5);
+var setFuelRate=fuelRate[1];
+fuelRate=fuelRate[0];
+
+var fuelPrice=useState(1.72);
+var setFuelPrice=fuelPrice[1];
+fuelPrice=fuelPrice[0];
+
+useEffect(function(){
+var total=rGood+rPoor+rBad;
+if(total!==100&&total>0){
+var scale=100/total;
+var newGood=Math.round(rGood*scale);
+var newPoor=Math.round(rPoor*scale);
+var newBad=100-newGood-newPoor;
+if(newBad>=0){
+setRGood(newGood);
+setRPoor(newPoor);
+setRBad(Math.max(0,newBad));
+}
+}
+},[rGood,rPoor,rBad]);
+
+useEffect(function(){
+document.documentElement.lang=lang;
+},[lang]);
+
+useEffect(function(){
+var handleResize=function(){setIsMobile(window.innerWidth<768)};
+window.addEventListener("resize",handleResize);
+return function(){window.removeEventListener("resize",handleResize)};
+},[]);
+
+useEffect(function(){
+var rates={
+ice:{sedan:7.5,compact:7.1,suv:8.7,truck:12,luxury:9.6},
+hybrid:{sedan:5,compact:4.8,suv:6.2,truck:8.5,luxury:6.9},
+electric:{sedan:17,compact:15,suv:20,truck:24,luxury:22}
+};
+setFuelRate(rates[pwr][vType]);
+if(pwr==="electric"){
+setFuelPrice(0.078);
+}else{
+setFuelPrice(1.72);
+}
+},[pwr,vType]);
+
+var baseCosts=useMemo(function(){
+var costs={
+ice:{sedan:[420,800,170,520,300,260,350,400,0],compact:[350,650,150,450,250,220,280,320,0],suv:[520,950,200,620,380,320,450,480,0],truck:[580,1100,220,680,420,380,520,550,0],luxury:[650,1200,250,850,480,400,550,620,0]},
+hybrid:{sedan:[420,800,170,390,300,210,350,480,350],compact:[350,650,150,340,250,175,280,385,350],suv:[520,950,200,470,380,255,450,575,400],truck:[580,1100,220,510,420,305,520,660,450],luxury:[650,1200,250,640,480,320,550,745,500]},
+electric:{sedan:[420,920,170,310,300,0,350,280,800],compact:[350,750,150,270,250,0,280,225,750],suv:[520,1100,200,370,380,0,450,335,950],truck:[580,1250,220,420,380,0,480,380,1100],luxury:[650,1350,250,510,480,0,550,435,1200]}
+};
+return costs[pwr][vType];
+},[pwr,vType]);
+
+var fuel=fuelRate;
+
+var calc=useMemo(function(){
+var rp=[rGood/100,rPoor/100,rBad/100];
+var wm=[[1,1,1,1,1,1,1,1,1],[2.1,1.6,2.4,1.5,1.8,1.8,2.8,1.6,1.3],[3.4,2.3,4.2,1.9,2.9,3,4.8,2.4,1.7]];
+var mm={"under-10000":0.7,"10000-15000":0.9,"15000-20000":1,"20000-25000":1.15,"25000-30000":1.3,"30000-35000":1.45,"35000-40000":1.6,"40000-45000":1.75,"45000-50000":1.9,"over-50000":2.2};
+var kmr={"under-10000":8500,"10000-15000":12500,"15000-20000":17500,"20000-25000":22500,"25000-30000":27500,"30000-35000":32500,"35000-40000":37500,"40000-45000":42500,"45000-50000":47500,"over-50000":55000};
+var rm={montreal:1.15,quebec:1.1,outaouais:1.05,eastern:0.95,northern:1.2,central:0.98};
+var m=mm[kmRange]*(rm[region]||1)*(metro?1.12:1);
+
+var total=0;
+for(var i=0;i<baseCosts.length;i++){
+if(i===5&&pwr==="electric")continue;
+total+=baseCosts[i]*(wm[0][i]*rp[0]+wm[1][i]*rp[1]+wm[2][i]*rp[2])*m;
+}
+
+var fm=rp[0]*1+rp[1]*1.1+rp[2]*1.18;
+var pr=fuelPrice;
+var fCost=fuel*fm*kmr[kmRange]/100*pr;
+var fGood=fuel*kmr[kmRange]/100*pr;
+
+var totalGood=0;
+for(var j=0;j<baseCosts.length;j++){
+if(j===5&&pwr==="electric")continue;
+totalGood+=baseCosts[j]*wm[0][j]*m;
+}
+
+var costGood=totalGood+fGood;
+var costActual=total+fCost;
+var increment=costActual-costGood;
+var incrementPct=costGood>0?((increment/costGood)*100):0;
+
+return{
+total:total,
+fCost:fCost,
+fGood:fGood,
+km:kmr[kmRange],
+totalGood:totalGood,
+costGood:costGood,
+increment:increment,
+incrementPct:incrementPct
+};
+},[pwr,rGood,rPoor,rBad,vType,kmRange,region,metro,baseCosts,fuel,fuelPrice]);
+
+var t=lang==="en";
+
+function StatCard(p){
+return h("div",{className:"stat-card",style:{background:p.color}},
+h("div",{className:"stat-label"},p.label),
+h("div",{className:"stat-value"},p.value)
+);
+}
+
+var totalCost=calc.total+calc.fCost;
+var maintenancePct=Math.round((calc.total/totalCost)*100);
+var fuelPct=Math.round((calc.fCost/totalCost)*100);
+var incrementMaint=calc.total-calc.totalGood;
+var incrementFuel=calc.fCost-calc.fGood;
+
+var pieData=[
+{name:t?"Maintenance":"Entretien",value:maintenancePct,fill:"#3b82f6"},
+{name:t?"Fuel":"Carburant",value:fuelPct,fill:"#10b981"}
+];
+
+return h("main",null,
+h("header",{className:"header"},
+h("div",{className:"header-inner"},
+h("div",{className:"brand"},
+h("div",{className:"logo"},"QV"),
+h("div",null,
+h("div",{className:"title"},t?"Quebec Incremental Vehicle Maintenance Cost":"Cout Incrementiel Entretien Vehicule Quebec"),
+h("div",{className:"subtitle"},t?"2024-2025 - Road Conditions Impact":"2024-2025 - Impact Conditions Routieres")
+)
+),
+h("div",{className:"controls"},
+h("button",{className:"btn small",onClick:function(){setIsMobile(!isMobile)}},"Mobile"),
+h("button",{className:"btn small",onClick:function(){window.print()}},t?"Print":"Imprimer"),
+h("button",{className:"btn small ghost",onClick:function(){setLang(lang==="en"?"fr":"en")}},lang==="en"?"FR":"EN")
+)
+)
+),
+
+h("div",{className:"card",style:{marginBottom:20}},
+h("div",{className:"tabs"},
+h("button",{className:"tab active"},t?"DASHBOARD":"TABLEAU"),
+h("button",{className:"tab",onClick:function(){
+var detailSection=document.querySelector(".content-section");
+if(detailSection){
+detailSection.scrollIntoView({behavior:"smooth",block:"start"});
+}
+}},t?"DETAILED COSTS":"COUTS DETAILLES")
+)
+),
+
+h("section",{className:"grid grid-2"},
+h("div",{className:"card"},
+h("h2",null,t?"Vehicle Configuration":"Configuration du Vehicule"),
+h("div",{className:"grid grid-2"},
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Vehicle Type":"Type de Vehicule"),
+h("select",{value:vType,onChange:function(e){setVType(e.target.value)}},
+h("option",{value:"compact"},t?"Compact":"Compacte"),
+h("option",{value:"sedan"},t?"Sedan":"Berline"),
+h("option",{value:"suv"},"SUV"),
+h("option",{value:"truck"},t?"Truck":"Camionnette"),
+h("option",{value:"luxury"},t?"Luxury":"Luxe")
+)
+),
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Powertrain":"Moteur"),
+h("select",{value:pwr,onChange:function(e){setPwr(e.target.value)}},
+h("option",{value:"ice"},t?"Gasoline (ICE)":"Essence (ICE)"),
+h("option",{value:"hybrid"},t?"Hybrid":"Hybride"),
+h("option",{value:"electric"},t?"Electric (EV)":"Electrique (VE)")
+)
+)
+),
+h("div",{className:"grid grid-2"},
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Annual Mileage":"Kilometrage Annuel"),
+h("select",{value:kmRange,onChange:function(e){setKmRange(e.target.value)}},
+h("option",{value:"under-10000"},"< 10,000 km"),
+h("option",{value:"10000-15000"},"10,000 - 15,000 km"),
+h("option",{value:"15000-20000"},"15,000 - 20,000 km"),
+h("option",{value:"20000-25000"},"20,000 - 25,000 km"),
+h("option",{value:"25000-30000"},"25,000 - 30,000 km"),
+h("option",{value:"30000-35000"},"30,000 - 35,000 km"),
+h("option",{value:"35000-40000"},"35,000 - 40,000 km"),
+h("option",{value:"40000-45000"},"40,000 - 45,000 km"),
+h("option",{value:"45000-50000"},"45,000 - 50,000 km"),
+h("option",{value:"over-50000"},"> 50,000 km")
+)
+),
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Region":"Region"),
+h("select",{value:region,onChange:function(e){setRegion(e.target.value)}},
+h("option",{value:"montreal"},t?"Montreal":"Montreal"),
+h("option",{value:"quebec"},t?"Quebec City":"Ville de Quebec"),
+h("option",{value:"outaouais"},"Outaouais"),
+h("option",{value:"eastern"},t?"Eastern Quebec":"Est du Quebec"),
+h("option",{value:"northern"},t?"Northern Quebec":"Nord du Quebec"),
+h("option",{value:"central"},t?"Central Quebec":"Centre du Quebec")
+)
+)
+),
+h("div",{className:"form-group"},
+h("label",null,
+h("input",{type:"checkbox",checked:metro,onChange:function(e){setMetro(e.target.checked)},style:{marginRight:8}}),
+t?"Metropolitan area":"Zone metropolitaine"
+)
+),
+h("h2",{style:{marginTop:24,marginBottom:16}},t?"Fuel and Electric Energy Configuration":"Configuration Carburant et Energie Electrique"),
+h("div",{className:"grid grid-2"},
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Consumption Rate":"Taux Consommation"),
+h("input",{
+type:"number",
+step:"0.1",
+min:"0",
+value:fuelRate,
+onChange:function(e){setFuelRate(parseFloat(e.target.value)||0)}
+}),
+h("div",{style:{fontSize:12,color:"var(--muted)",marginTop:4,fontWeight:700}},pwr==="electric"?"kWh/100km":"L/100km")
+),
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Fuel Price":"Prix Carburant"),
+h("input",{
+type:"number",
+step:"0.01",
+min:"0",
+value:fuelPrice,
+onChange:function(e){setFuelPrice(parseFloat(e.target.value)||0)}
+}),
+h("div",{style:{fontSize:12,color:"var(--muted)",marginTop:4,fontWeight:700}},pwr==="electric"?"$/kWh":"$/L")
+)
+),
+h("h2",{style:{marginTop:24,marginBottom:16}},t?"Road Conditions":"Conditions Routieres"),
+h("div",{className:"grid grid-3"},
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Good Roads":"Bonnes Routes"),
+h("input",{type:"range",min:0,max:100,value:rGood,onChange:function(e){setRGood(parseInt(e.target.value))}}),
+h("div",{className:"range-display"},h("span",{className:"range-value"},rGood+"%"))
+),
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Poor Roads":"Routes Passables"),
+h("input",{type:"range",min:0,max:100,value:rPoor,onChange:function(e){setRPoor(parseInt(e.target.value))}}),
+h("div",{className:"range-display"},h("span",{className:"range-value"},rPoor+"%"))
+),
+h("div",{className:"form-group"},
+h("label",{className:"form-label"},t?"Bad Roads":"Mauvaises Routes"),
+h("input",{type:"range",min:0,max:100,value:rBad,onChange:function(e){setRBad(parseInt(e.target.value))}}),
+h("div",{className:"range-display"},h("span",{className:"range-value"},rBad+"%"))
+)
+),
+h("div",{className:"info-box",style:{marginTop:20}},
+h("h3",null,t?"Data Sources":"Sources de Donnees"),
+h("ul",{style:{margin:0,paddingLeft:20,fontSize:13,lineHeight:1.6}},
+h("li",null,t?"CAA Quebec - Vehicle Operating Costs":"CAA Quebec - Couts exploitation"),
+h("li",null,t?"SAAQ - Registration & Insurance":"SAAQ - Immatriculation & Assurance"),
+h("li",null,t?"Statistics Canada - Fuel Prices":"Statistique Canada - Prix carburant"),
+h("li",null,t?"Quebec Ministry of Transport":"Ministere Transports Quebec"),
+h("li",null,t?"Hydro-Quebec - Electricity Rates":"Hydro-Quebec - Tarifs electricite")
+),
+h("p",{style:{marginTop:12,marginBottom:0,fontSize:12,color:"var(--muted)"}},
+t?"Note: Estimates for planning. Actual costs may vary.":"Note : Estimations. Couts reels peuvent varier."
+)
+)
+),
+
+h("div",{className:"card"},
+h("h2",null,t?"Cost Breakdown":"Repartition des Couts"),
+h("div",{className:"pie-chart"},
+h(PieChart,{data:pieData,width:isMobile?280:380,height:isMobile?280:380})
+),
+h("div",{className:"pie-legend"},
+pieData.map(function(item,i){
+return h("div",{key:i,className:"legend-item"},
+h("div",{className:"legend-color",style:{background:item.fill}}),
+h("span",item.name+": "+item.value+"% ($"+Math.round(i===0?calc.total:calc.fCost).toLocaleString()+")")
+);
+})
+),
+h("div",{style:{marginTop:20,padding:16,background:calc.increment>0?"#fef3c7":"#d1fae5",borderRadius:10,textAlign:"center"}},
+h("div",{style:{fontSize:14,fontWeight:600,color:calc.increment>0?"#92400e":"#065f46",marginBottom:8}},
+t?"Incremental Cost Due to Road Conditions":"Cout Incrementiel Conditions Routieres"
+),
+h("div",{style:{fontSize:24,fontWeight:800,color:calc.increment>0?"#92400e":"#065f46"}},
+(calc.increment>0?"+":"")+"$"+Math.round(calc.increment).toLocaleString()
+),
+h("div",{style:{fontSize:18,fontWeight:800,color:calc.increment>0?"#92400e":"#065f46",marginTop:4}},
+(calc.increment>0?"+":"")+Math.round(calc.incrementPct).toLocaleString()+"%"+(t?" vs 100% good roads":" vs 100% bonnes routes")
+)
+),
+h("div",{className:"stat-row"},
+h(StatCard,{
+label:t?"INCREMENTAL MAINTENANCE":"ENTRETIEN INCREMENTIEL",
+value:"$"+Math.round(incrementMaint).toLocaleString(),
+color:"linear-gradient(135deg,#3b82f6,#2563eb)"
+}),
+h(StatCard,{
+label:t?"INCREMENTAL FUEL":"CARBURANT INCREMENTIEL",
+value:"$"+Math.round(incrementFuel).toLocaleString(),
+color:"linear-gradient(135deg,#10b981,#059669)"
+}),
+h(StatCard,{
+label:t?"TOTAL INCREMENTAL":"TOTAL INCREMENTIEL",
+value:"$"+Math.round(calc.increment).toLocaleString(),
+color:"linear-gradient(135deg,#8b5cf6,#7c3aed)"
+})
+),
+h("div",{className:"info-box"},
+h("h3",null,t?"Fuel Analysis":"Analyse Carburant"),
+h("div",{className:"grid grid-2",style:{gap:12}},
+h("div",null,
+h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Annual Distance":"Distance Annuelle"),
+h("div",{style:{fontSize:16,fontWeight:700}},calc.km.toLocaleString()+" km")
+),
+h("div",null,
+h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Consumption":"Consommation"),
+h("div",{style:{fontSize:16,fontWeight:700}},fuelRate.toFixed(1)+(pwr==="electric"?" kWh/100km":" L/100km"))
+),
+h("div",null,
+h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Unit Price":"Prix Unitaire"),
+h("div",{style:{fontSize:16,fontWeight:700}},"$"+fuelPrice.toFixed(3)+(pwr==="electric"?"/kWh":"/L"))
+),
+h("div",null,
+h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Cost (Good Roads)":"Cout (Bonnes Routes)"),
+h("div",{style:{fontSize:16,fontWeight:700}},"$"+Math.round(calc.fGood).toLocaleString())
+),
+h("div",null,
+h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Cost (Actual)":"Cout (Reel)"),
+h("div",{style:{fontSize:16,fontWeight:700}},"$"+Math.round(calc.fCost).toLocaleString())
+),
+h("div",null,
+h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Road Impact":"Impact Routes"),
+h("div",{style:{fontSize:16,fontWeight:700,color:calc.fCost>calc.fGood?"#ef4444":"#10b981"}},
+(calc.fCost>calc.fGood?"+":"")+Math.round(((calc.fCost/calc.fGood)-1)*100)+"%"
+)
+)
+)
+)
+)
+),
+
+h("div",{className:"card"},
+h("div",{className:"content-section active"},
+h("h2",null,t?"Detailed Cost Comparison":"Comparaison Detaillee des Couts"),
+h("table",null,
+h("thead",null,
+h("tr",null,
+h("th",null,t?"Category":"Categorie"),
+h("th",null,t?"Annual Cost":"Cout Annuel"),
+h("th",null,t?"Incremental":"Incrementiel")
+)
+),
+h("tbody",null,
+h("tr",null,
+h("td",null,t?"Insurance":"Assurance"),
+h("td",null,"$"+Math.round(baseCosts[0]).toLocaleString()),
+h("td",null,"$0")
+),
+h("tr",null,
+h("td",null,t?"Registration":"Immatriculation"),
+h("td",null,"$"+Math.round(baseCosts[1]).toLocaleString()),
+h("td",null,"$0")
+),
+h("tr",null,
+h("td",null,t?"Tires":"Pneus"),
+h("td",null,"$"+Math.round(baseCosts[2]*(1+(calc.total/calc.totalGood-1))).toLocaleString()),
+h("td",null,"$"+Math.round(baseCosts[2]*(calc.total/calc.totalGood-1)).toLocaleString())
+),
+h("tr",null,
+h("td",null,t?"Brakes":"Freins"),
+h("td",null,"$"+Math.round(baseCosts[3]*(1+(calc.total/calc.totalGood-1))).toLocaleString()),
+h("td",null,"$"+Math.round(baseCosts[3]*(calc.total/calc.totalGood-1)).toLocaleString())
+),
+h("tr",null,
+h("td",null,t?"Oil":"Huile"),
+h("td",null,"$"+Math.round(baseCosts[4]*(1+(calc.total/calc.totalGood-1))).toLocaleString()),
+h("td",null,"$"+Math.round(baseCosts[4]*(calc.total/calc.totalGood-1)).toLocaleString())
+),
+pwr!=="electric"?h("tr",null,
+h("td",null,t?"Fuel System":"Carburant"),
+h("td",null,"$"+Math.round(baseCosts[5]*(1+(calc.total/calc.totalGood-1))).toLocaleString()),
+h("td",null,"$"+Math.round(baseCosts[5]*(calc.total/calc.totalGood-1)).toLocaleString())
+):null,
+h("tr",null,
+h("td",null,t?"Suspension":"Suspension"),
+h("td",null,"$"+Math.round(baseCosts[6]*(1+(calc.total/calc.totalGood-1))).toLocaleString()),
+h("td",null,"$"+Math.round(baseCosts[6]*(calc.total/calc.totalGood-1)).toLocaleString())
+),
+h("tr",null,
+h("td",null,t?"Battery":"Batterie"),
+h("td",null,"$"+Math.round(baseCosts[7]*(1+(calc.total/calc.totalGood-1))).toLocaleString()),
+h("td",null,"$"+Math.round(baseCosts[7]*(calc.total/calc.totalGood-1)).toLocaleString())
+),
+(pwr==="electric"||pwr==="hybrid")?h("tr",null,
+h("td",null,t?"Charging":"Recharge"),
+h("td",null,"$"+Math.round(baseCosts[8]*(1+(calc.total/calc.totalGood-1))).toLocaleString()),
+h("td",null,"$"+Math.round(baseCosts[8]*(calc.total/calc.totalGood-1)).toLocaleString())
+):null,
+h("tr",{style:{fontWeight:700,borderTop:"2px solid #0f1724"}},
+h("td",null,t?"Total Maintenance":"Entretien Total"),
+h("td",null,"$"+Math.round(calc.total).toLocaleString()),
+h("td",null,"$"+Math.round(incrementMaint).toLocaleString())
+),
+h("tr",{style:{fontWeight:700}},
+h("td",null,t?"Total Fuel":"Carburant Total"),
+h("td",null,"$"+Math.round(calc.fCost).toLocaleString()),
+h("td",null,"$"+Math.round(incrementFuel).toLocaleString())
+),
+h("tr",{style:{fontWeight:800,fontSize:"16px",background:"#f1f5f9"}},
+h("td",null,t?"GRAND TOTAL":"TOTAL GENERAL"),
+h("td",null,"$"+Math.round(totalCost).toLocaleString()),
+h("td",null,"$"+Math.round(calc.increment).toLocaleString())
+)
+)
+)
+)
+),
+
+h("footer",{style:{marginTop:24,textAlign:"center",fontSize:13,color:"var(--muted)"}},
+String.fromCharCode(169)+" "+new Date().getFullYear()+" Quebec Vehicle Cost Model"
+)
+);
+}
+
+var root=ReactDOM.createRoot(document.getElementById("root"));
+root.render(h(App));
+},100);
+});
+</script>
+</body>
+</html>
