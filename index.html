@@ -282,8 +282,8 @@ h("div",{className:"header-inner"},
 h("div",{className:"brand"},
 h("div",{className:"logo"},"QV"),
 h("div",null,
-h("div",{className:"title"},t?"Quebec Incremental Vehicle Maintenance Cost":"Cout Incrementiel Entretien Vehicule Quebec"),
-h("div",{className:"subtitle"},t?"2024-2025 - Road Conditions Impact":"2024-2025 - Impact Conditions Routieres")
+h("div",{className:"title"},t?"Quebec Incremental Vehicle Maintenance Cost":"Coût Incrémentiel Entretien Véhicule Québec"),
+h("div",{className:"subtitle"},t?"2024-2025 - Road Conditions Impact":"2024-2025 - Impact Conditions Routières")
 )
 ),
 h("div",{className:"controls"},
@@ -302,16 +302,16 @@ var detailSection=document.querySelector(".content-section");
 if(detailSection){
 detailSection.scrollIntoView({behavior:"smooth",block:"start"});
 }
-}},t?"DETAILED COSTS":"COUTS DETAILLES")
+}},t?"DETAILED COSTS":"COÛTS DÉTAILLÉS")
 )
 ),
 
 h("section",{className:"grid grid-2"},
 h("div",{className:"card"},
-h("h2",null,t?"Vehicle Configuration":"Configuration du Vehicule"),
+h("h2",null,t?"Vehicle Configuration":"Configuration du Véhicule"),
 h("div",{className:"grid grid-2"},
 h("div",{className:"form-group"},
-h("label",{className:"form-label"},t?"Vehicle Type":"Type de Vehicule"),
+h("label",{className:"form-label"},t?"Vehicle Type":"Type de Véhicule"),
 h("select",{value:vType,onChange:function(e){setVType(e.target.value)}},
 h("option",{value:"compact"},t?"Compact":"Compacte"),
 h("option",{value:"sedan"},t?"Sedan":"Berline"),
@@ -331,7 +331,7 @@ h("option",{value:"electric"},t?"Electric (EV)":"Electrique (VE)")
 ),
 h("div",{className:"grid grid-2"},
 h("div",{className:"form-group"},
-h("label",{className:"form-label"},t?"Annual Mileage":"Kilometrage Annuel"),
+h("label",{className:"form-label"},t?"Annual Mileage":"Kilométrage Annuel"),
 h("select",{value:kmRange,onChange:function(e){setKmRange(e.target.value)}},
 h("option",{value:"under-10000"},"< 10,000 km"),
 h("option",{value:"10000-15000"},"10,000 - 15,000 km"),
@@ -346,24 +346,24 @@ h("option",{value:"over-50000"},"> 50,000 km")
 )
 ),
 h("div",{className:"form-group"},
-h("label",{className:"form-label"},t?"Region":"Region"),
+h("label",{className:"form-label"},t?"Region":"Région"),
 h("select",{value:region,onChange:function(e){setRegion(e.target.value)}},
-h("option",{value:"montreal"},t?"Montreal":"Montreal"),
-h("option",{value:"quebec"},t?"Quebec City":"Ville de Quebec"),
+h("option",{value:"montreal"},t?"Montreal":"Montréal"),
+h("option",{value:"quebec"},t?"Quebec City":"Ville de Québec"),
 h("option",{value:"outaouais"},"Outaouais"),
-h("option",{value:"eastern"},t?"Eastern Quebec":"Est du Quebec"),
-h("option",{value:"northern"},t?"Northern Quebec":"Nord du Quebec"),
-h("option",{value:"central"},t?"Central Quebec":"Centre du Quebec")
+h("option",{value:"eastern"},t?"Eastern Quebec":"Est du Québec"),
+h("option",{value:"northern"},t?"Northern Quebec":"Nord du Québec"),
+h("option",{value:"central"},t?"Central Quebec":"Centre du Québec")
 )
 )
 ),
 h("div",{className:"form-group"},
 h("label",null,
 h("input",{type:"checkbox",checked:metro,onChange:function(e){setMetro(e.target.checked)},style:{marginRight:8}}),
-t?"Metropolitan area":"Zone metropolitaine"
+t?"Metropolitan area":"Zone métropolitaine"
 )
 ),
-h("h2",{style:{marginTop:24,marginBottom:16}},t?"Fuel and Electric Energy Configuration":"Configuration Carburant et Energie Electrique"),
+h("h2",{style:{marginTop:24,marginBottom:16}},t?"Fuel and Electric Energy Configuration":"Configuration Carburant et Énergie Électrique"),
 h("div",{className:"grid grid-2"},
 h("div",{className:"form-group"},
 h("label",{className:"form-label"},t?"Consumption Rate":"Taux Consommation"),
@@ -377,7 +377,7 @@ onChange:function(e){setFuelRate(parseFloat(e.target.value)||0)}
 h("div",{style:{fontSize:12,color:"var(--muted)",marginTop:4,fontWeight:700}},pwr==="electric"?"kWh/100km":"L/100km")
 ),
 h("div",{className:"form-group"},
-h("label",{className:"form-label"},t?"Fuel Price":"Prix Carburant"),
+h("label",{className:"form-label"},t?"Fuel Price ($/L or $/kWh)":"Prix Carburant ($/L ou $/kWh)"),
 h("input",{
 type:"number",
 step:"0.01",
@@ -388,7 +388,7 @@ onChange:function(e){setFuelPrice(parseFloat(e.target.value)||0)}
 h("div",{style:{fontSize:12,color:"var(--muted)",marginTop:4,fontWeight:700}},pwr==="electric"?"$/kWh":"$/L")
 )
 ),
-h("h2",{style:{marginTop:24,marginBottom:16}},t?"Road Conditions":"Conditions Routieres"),
+h("h2",{style:{marginTop:24,marginBottom:16}},t?"Road Conditions":"Conditions Routières"),
 h("div",{className:"grid grid-3"},
 h("div",{className:"form-group"},
 h("label",{className:"form-label"},t?"Good Roads":"Bonnes Routes"),
@@ -407,22 +407,22 @@ h("div",{className:"range-display"},h("span",{className:"range-value"},rBad+"%")
 )
 ),
 h("div",{className:"info-box",style:{marginTop:20}},
-h("h3",null,t?"Data Sources":"Sources de Donnees"),
+h("h3",null,t?"Data Sources":"Sources de Données"),
 h("ul",{style:{margin:0,paddingLeft:20,fontSize:13,lineHeight:1.6}},
-h("li",null,t?"CAA Quebec - Vehicle Operating Costs":"CAA Quebec - Couts exploitation"),
+h("li",null,t?"CAA Quebec - Vehicle Operating Costs":"CAA Québec - Coûts d'exploitation"),
 h("li",null,t?"SAAQ - Registration & Insurance":"SAAQ - Immatriculation & Assurance"),
 h("li",null,t?"Statistics Canada - Fuel Prices":"Statistique Canada - Prix carburant"),
-h("li",null,t?"Quebec Ministry of Transport":"Ministere Transports Quebec"),
-h("li",null,t?"Hydro-Quebec - Electricity Rates":"Hydro-Quebec - Tarifs electricite")
+h("li",null,t?"Quebec Ministry of Transport":"Ministère des Transports du Québec"),
+h("li",null,t?"Hydro-Quebec - Electricity Rates":"Hydro-Québec - Tarifs électricité")
 ),
 h("p",{style:{marginTop:12,marginBottom:0,fontSize:12,color:"var(--muted)"}},
-t?"Note: Estimates for planning. Actual costs may vary.":"Note : Estimations. Couts reels peuvent varier."
+t?"Note: Estimates for planning. Actual costs may vary based on driving habits, vehicle condition, and maintenance practices.":"Note : Estimations. Coûts réels peuvent varier selon les habitudes de conduite, l'état du véhicule et les pratiques d'entretien."
 )
 )
 ),
 
 h("div",{className:"card"},
-h("h2",null,t?"Cost Breakdown":"Repartition des Couts"),
+h("h2",null,t?"Cost Breakdown":"Répartition des Coûts"),
 h("div",{className:"pie-chart"},
 h(PieChart,{data:pieData,width:isMobile?280:380,height:isMobile?280:380})
 ),
@@ -436,28 +436,33 @@ h("span",item.name+": "+item.value+"% ($"+Math.round(i===0?calc.total:calc.fCost
 ),
 h("div",{style:{marginTop:20,padding:16,background:calc.increment>0?"#fef3c7":"#d1fae5",borderRadius:10,textAlign:"center"}},
 h("div",{style:{fontSize:14,fontWeight:600,color:calc.increment>0?"#92400e":"#065f46",marginBottom:8}},
-t?"Incremental Cost Due to Road Conditions":"Cout Incrementiel Conditions Routieres"
+t?"Incremental Cost Due to Road Conditions":"Coût Incrémentiel dû aux Conditions Routières"
 ),
 h("div",{style:{fontSize:24,fontWeight:800,color:calc.increment>0?"#92400e":"#065f46"}},
 (calc.increment>0?"+":"")+"$"+Math.round(calc.increment).toLocaleString()
 ),
 h("div",{style:{fontSize:18,fontWeight:800,color:calc.increment>0?"#92400e":"#065f46",marginTop:4}},
 (calc.increment>0?"+":"")+Math.round(calc.incrementPct).toLocaleString()+"%"+(t?" vs 100% good roads":" vs 100% bonnes routes")
+),
+h("p",{style:{fontSize:14,marginTop:12,marginBottom:0,color:calc.increment>0?"#92400e":"#065f46",lineHeight:1.5}},
+t?
+"Poor road conditions cost drivers an additional $"+Math.round(calc.increment).toLocaleString()+" per year - equivalent to "+Math.round(calc.incrementPct)+"% more than driving on well-maintained roads. This hidden tax from infrastructure neglect comes directly out of your pocket through accelerated wear on tires, suspension, brakes, and increased fuel consumption.":
+"Les mauvaises conditions routières coûtent aux conducteurs "+Math.round(calc.increment).toLocaleString()+"$ supplémentaires par an - soit "+Math.round(calc.incrementPct)+"% de plus que sur des routes bien entretenues. Cette taxe cachée due à la négligence des infrastructures sort directement de votre poche par l'usure accélérée des pneus, de la suspension, des freins et l'augmentation de la consommation de carburant."
 )
 ),
 h("div",{className:"stat-row"},
 h(StatCard,{
-label:t?"INCREMENTAL MAINTENANCE":"ENTRETIEN INCREMENTIEL",
+label:t?"INCREMENTAL MAINTENANCE":"ENTRETIEN INCRÉMENTIEL",
 value:"$"+Math.round(incrementMaint).toLocaleString(),
 color:"linear-gradient(135deg,#3b82f6,#2563eb)"
 }),
 h(StatCard,{
-label:t?"INCREMENTAL FUEL":"CARBURANT INCREMENTIEL",
+label:t?"INCREMENTAL FUEL":"CARBURANT INCRÉMENTIEL",
 value:"$"+Math.round(incrementFuel).toLocaleString(),
 color:"linear-gradient(135deg,#10b981,#059669)"
 }),
 h(StatCard,{
-label:t?"TOTAL INCREMENTAL":"TOTAL INCREMENTIEL",
+label:t?"TOTAL INCREMENTAL":"TOTAL INCRÉMENTIEL",
 value:"$"+Math.round(calc.increment).toLocaleString(),
 color:"linear-gradient(135deg,#8b5cf6,#7c3aed)"
 })
@@ -478,11 +483,11 @@ h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Unit Price"
 h("div",{style:{fontSize:16,fontWeight:700}},"$"+fuelPrice.toFixed(3)+(pwr==="electric"?"/kWh":"/L"))
 ),
 h("div",null,
-h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Cost (Good Roads)":"Cout (Bonnes Routes)"),
+h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Cost (Good Roads)":"Coût (Bonnes Routes)"),
 h("div",{style:{fontSize:16,fontWeight:700}},"$"+Math.round(calc.fGood).toLocaleString())
 ),
 h("div",null,
-h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Cost (Actual)":"Cout (Reel)"),
+h("div",{style:{fontSize:13,color:"var(--muted)",marginBottom:4}},t?"Cost (Actual)":"Coût (Réel)"),
 h("div",{style:{fontSize:16,fontWeight:700}},"$"+Math.round(calc.fCost).toLocaleString())
 ),
 h("div",null,
@@ -498,13 +503,18 @@ h("div",{style:{fontSize:16,fontWeight:700,color:calc.fCost>calc.fGood?"#ef4444"
 
 h("div",{className:"card"},
 h("div",{className:"content-section active"},
-h("h2",null,t?"Detailed Cost Comparison":"Comparaison Detaillee des Couts"),
+h("h2",null,t?"Detailed Cost Comparison":"Comparaison Détaillée des Coûts"),
+h("p",{style:{fontSize:13,color:"var(--muted)",marginBottom:12,lineHeight:1.6}},
+t?
+"Annual costs shown are estimates based on CAA Driving Costs Calculator methodology (2024), which includes fixed costs (insurance, registration) that are not affected by road conditions, and variable maintenance costs that increase with poor road quality. The incremental column shows additional costs attributable solely to poor road conditions versus driving on well-maintained roads.":
+"Les coûts annuels indiqués sont des estimations basées sur la méthodologie du Calculateur des coûts de conduite de CAA (2024), qui comprend les coûts fixes (assurance, immatriculation) non affectés par les conditions routières, et les coûts d'entretien variables qui augmentent avec la mauvaise qualité des routes. La colonne incrémentielle montre les coûts supplémentaires attribuables uniquement aux mauvaises conditions routières par rapport à la conduite sur des routes bien entretenues."
+),
 h("table",null,
 h("thead",null,
 h("tr",null,
-h("th",null,t?"Category":"Categorie"),
-h("th",null,t?"Annual Cost":"Cout Annuel"),
-h("th",null,t?"Incremental":"Incrementiel")
+h("th",null,t?"Category":"Catégorie"),
+h("th",null,t?"Annual Cost":"Coût Annuel"),
+h("th",null,t?"Incremental":"Incrémentiel")
 )
 ),
 h("tbody",null,
@@ -564,7 +574,7 @@ h("td",null,"$"+Math.round(calc.fCost).toLocaleString()),
 h("td",null,"$"+Math.round(incrementFuel).toLocaleString())
 ),
 h("tr",{style:{fontWeight:800,fontSize:"16px",background:"#f1f5f9"}},
-h("td",null,t?"GRAND TOTAL":"TOTAL GENERAL"),
+h("td",null,t?"GRAND TOTAL":"TOTAL GÉNÉRAL"),
 h("td",null,"$"+Math.round(totalCost).toLocaleString()),
 h("td",null,"$"+Math.round(calc.increment).toLocaleString())
 )
