@@ -164,6 +164,14 @@ var fuelPrice=useState(1.72);
 var setFuelPrice=fuelPrice[1];
 fuelPrice=fuelPrice[0];
 
+var cityHwy=useState(55);
+var setCityHwy=cityHwy[1];
+cityHwy=cityHwy[0];
+
+var compareOntario=useState(false);
+var setCompareOntario=compareOntario[1];
+compareOntario=compareOntario[0];
+
 useEffect(function(){
 var total=rGood+rPoor+rBad;
 if(total!==100&&total>0){
@@ -195,13 +203,19 @@ ice:{sedan:7.5,compact:7.1,suv:8.7,truck:12,luxury:9.6},
 hybrid:{sedan:5,compact:4.8,suv:6.2,truck:8.5,luxury:6.9},
 electric:{sedan:17,compact:15,suv:20,truck:24,luxury:22}
 };
-setFuelRate(rates[pwr][vType]);
+var baseRate=rates[pwr][vType];
+var cityPct=cityHwy/100;
+var hwyPct=1-(cityHwy/100);
+var cityMultiplier=pwr==="electric"?1.15:(pwr==="hybrid"?1.2:1.3);
+var hwyMultiplier=pwr==="electric"?0.95:(pwr==="hybrid"?0.95:0.85);
+var adjustedRate=baseRate*(cityPct*cityMultiplier+hwyPct*hwyMultiplier);
+setFuelRate(adjustedRate);
 if(pwr==="electric"){
 setFuelPrice(0.078);
 }else{
 setFuelPrice(1.72);
 }
-},[pwr,vType]);
+},[pwr,vType,cityHwy]);
 
 var baseCosts=useMemo(function(){
 var costs={
@@ -371,7 +385,7 @@ h("input",{
 type:"number",
 step:"0.1",
 min:"0",
-value:fuelRate,
+value:fuelRate.toFixed(1),
 onChange:function(e){setFuelRate(parseFloat(e.target.value)||0)}
 }),
 h("div",{style:{fontSize:12,color:"var(--muted)",marginTop:4,fontWeight:700}},pwr==="electric"?"kWh/100km":"L/100km")
@@ -386,6 +400,20 @@ value:fuelPrice,
 onChange:function(e){setFuelPrice(parseFloat(e.target.value)||0)}
 }),
 h("div",{style:{fontSize:12,color:"var(--muted)",marginTop:4,fontWeight:700}},pwr==="electric"?"$/kWh":"$/L")
+)
+),
+h("div",{className:"form-group",style:{marginTop:8}},
+h("label",{className:"form-label"},t?"City vs Highway Driving":"Conduite Ville vs Autoroute"),
+h("input",{type:"range",min:0,max:100,value:cityHwy,onChange:function(e){setCityHwy(parseInt(e.target.value))}}),
+h("div",{className:"range-display"},
+h("span",{style:{fontSize:13,color:"var(--muted)"}},t?"City":"Ville"),
+h("span",{className:"range-value"},cityHwy+"% "+( t?"City":"Ville")+" / "+(100-cityHwy)+"% "+(t?"Highway":"Autoroute"))
+)
+),
+h("div",{className:"form-group",style:{marginTop:8}},
+h("label",null,
+h("input",{type:"checkbox",checked:compareOntario,onChange:function(e){setCompareOntario(e.target.checked)},style:{marginRight:8}}),
+t?"Compare with Ontario road costs":"Comparer avec les coûts routiers de l'Ontario"
 )
 ),
 h("h2",{style:{marginTop:24,marginBottom:16}},t?"Road Conditions":"Conditions Routières"),
@@ -413,7 +441,8 @@ h("li",null,t?"CAA Quebec - Vehicle Operating Costs":"CAA Québec - Coûts d'exp
 h("li",null,t?"SAAQ - Registration & Insurance":"SAAQ - Immatriculation & Assurance"),
 h("li",null,t?"Statistics Canada - Fuel Prices":"Statistique Canada - Prix carburant"),
 h("li",null,t?"Quebec Ministry of Transport":"Ministère des Transports du Québec"),
-h("li",null,t?"Hydro-Quebec - Electricity Rates":"Hydro-Québec - Tarifs électricité")
+h("li",null,t?"Hydro-Quebec - Electricity Rates":"Hydro-Québec - Tarifs électricité"),
+compareOntario?h("li",null,t?"CAA 2021 - Ontario Road Cost Study":"CAA 2021 - Étude coûts routiers Ontario"):null
 ),
 h("p",{style:{marginTop:12,marginBottom:0,fontSize:12,color:"var(--muted)"}},
 t?"Note: Estimates for planning. Actual costs may vary based on driving habits, vehicle condition, and maintenance practices.":"Note : Estimations. Coûts réels peuvent varier selon les habitudes de conduite, l'état du véhicule et les pratiques d'entretien."
@@ -444,6 +473,14 @@ h("div",{style:{fontSize:24,fontWeight:800,color:calc.increment>0?"#92400e":"#06
 h("div",{style:{fontSize:18,fontWeight:800,color:calc.increment>0?"#92400e":"#065f46",marginTop:4}},
 (calc.increment>0?"+":"")+Math.round(calc.incrementPct).toLocaleString()+"%"+(t?" vs 100% good roads":" vs 100% bonnes routes")
 ),
+compareOntario?h("div",{style:{marginTop:12,padding:12,background:"rgba(255,255,255,0.5)",borderRadius:8}},
+h("div",{style:{fontSize:13,fontWeight:600,marginBottom:6}},t?"Ontario Comparison":"Comparaison Ontario"),
+h("div",{style:{fontSize:13,lineHeight:1.5}},
+t?
+"Quebec drivers pay $"+Math.round(calc.increment).toLocaleString()+" per year in road-related costs, versus an estimated $88 per year in Ontario (CAA 2021 study). Quebec's roads cost drivers "+(Math.round((calc.increment/88)*100)-100)+"% more due to poorer road conditions.":
+"Les conducteurs québécois paient "+Math.round(calc.increment).toLocaleString()+"$ par an en coûts liés aux routes, contre environ 88$ par an en Ontario (étude CAA 2021). Les routes du Québec coûtent "+(Math.round((calc.increment/88)*100)-100)+"% de plus aux conducteurs en raison de conditions routières plus mauvaises."
+)
+):null,
 h("p",{style:{fontSize:14,marginTop:12,marginBottom:0,color:calc.increment>0?"#92400e":"#065f46",lineHeight:1.5}},
 t?
 "Poor road conditions cost drivers an additional $"+Math.round(calc.increment).toLocaleString()+" per year - equivalent to "+Math.round(calc.incrementPct)+"% more than driving on well-maintained roads. This hidden tax from infrastructure neglect comes directly out of your pocket through accelerated wear on tires, suspension, brakes, and increased fuel consumption.":
